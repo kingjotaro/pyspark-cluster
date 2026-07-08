@@ -1,0 +1,32 @@
+{
+  "name": "pyspark-cluster",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cluster PySpark local com Docker Compose — DX de orquestração em TypeScript",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "cluster": "tsx scripts/cluster.ts",
+    "build": "tsx scripts/cluster.ts build",
+    "up": "tsx scripts/cluster.ts up",
+    "down": "tsx scripts/cluster.ts down",
+    "restart": "tsx scripts/cluster.ts restart",
+    "scale": "tsx scripts/cluster.ts scale",
+    "logs": "tsx scripts/cluster.ts logs",
+    "ps": "tsx scripts/cluster.ts ps",
+    "status": "tsx scripts/cluster.ts status",
+    "submit": "tsx scripts/cluster.ts submit",
+    "hello": "tsx scripts/cluster.ts submit hello.py",
+    "wordcount": "tsx scripts/cluster.ts submit wordcount.py",
+    "shell": "tsx scripts/cluster.ts shell",
+    "ui": "tsx scripts/cluster.ts ui"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

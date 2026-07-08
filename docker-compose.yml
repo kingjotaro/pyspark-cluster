@@ -1,0 +1,74 @@
+services:
+  spark-master:
+    build: .
+    image: pyspark-cluster:latest
+    container_name: spark-master
+    hostname: spark-master
+    entrypoint: ["/entrypoint.sh", "master"]
+    ports:
+      - "8080:8080"   # Master UI
+      - "7077:7077"   # Master RPC
+      - "4040:4040"   # Spark app UI (job em execução)
+    volumes:
+      - ./data:/opt/spark/data
+      - ./apps:/opt/spark/apps
+      - spark-logs:/opt/spark/spark-events
+    env_file:
+      - .env
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - spark-net
+
+  spark-worker:
+    image: pyspark-cluster:latest
+    build: .
+    entrypoint: ["/entrypoint.sh", "worker"]
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    volumes:
+      - ./data:/opt/spark/data
+      - ./apps:/opt/spark/apps
+      - spark-logs:/opt/spark/spark-events
+    env_file:
+      - .env
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_MASTER_URL: spark://spark-master:7077
+      SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-2g}
+      SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+    networks:
+      - spark-net
+
+  spark-history:
+    image: pyspark-cluster:latest
+    build: .
+    container_name: spark-history
+    entrypoint: ["/entrypoint.sh", "history"]
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    ports:
+      - "18080:18080"
+    volumes:
+      - spark-logs:/opt/spark/spark-events
+    env_file:
+      - .env
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+    networks:
+      - spark-net
+
+volumes:
+  spark-logs:
+
+networks:
+  spark-net:
+    driver: bridge

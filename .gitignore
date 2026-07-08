@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node / TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+
+
+# Env local (mantenha .env no repo se for só dev; ignore secrets reais)
+# .env
+
+# Dados / logs
+data/*
+!data/.gitkeep
+*.log
+spark-warehouse/
+metastore_db/
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
